@@ -5,6 +5,7 @@ using System.Data.SqlClient;
 using System.Configuration;
 using Dapper;
 using CosmeticApp.Model;
+using CosmeticApp.DataAccessLayer;
 
 namespace CosmeticApp.DataAccessLayer
 {
@@ -93,7 +94,6 @@ namespace CosmeticApp.DataAccessLayer
                 }
             }
         }
-
         /// <summary>
         /// Получает сущность из базы данных по идентификатору
         /// </summary>

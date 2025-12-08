@@ -7,15 +7,17 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CosmeticApp.Logic", "Cosmet
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CosmeticApp.ConsoleUI", "CosmeticApp.ConsoleUI\CosmeticApp.ConsoleUI.csproj", "{760E4006-A3FE-41E7-B24F-17575362B690}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CosmeticApp.Model", "Cosmetic\CosmeticApp.Model.csproj", "{3CFE7B85-C530-45B0-9F21-852B0AB3B3A9}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CosmeticApp.DataAccessLayer", "CosmeticApp.DataAccessLayer\CosmeticApp.DataAccessLayer.csproj", "{E9E9C0C7-9DC8-47DF-8D38-2DA4CC5D61AE}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CosmeticApp.WinForms", "CosmeticApp.WinForms\CosmeticApp.WinForms.csproj", "{99084CC2-4C9B-4335-B027-7CBF31465F85}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CosmeticApp.Shared", "CosmeticApp.Shared\CosmeticApp.Shared.csproj", "{DD4CC489-30F5-4BC8-A2B0-A32631F48FE5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CosmeticApp.Shared", "CosmeticApp.Shared\CosmeticApp.Shared.csproj", "{DD4CC489-30F5-4BC8-A2B0-A32631F48FE5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CosmeticApp.Presenter", "CosmeticApp.Presenter\CosmeticApp.Presenter.csproj", "{540DD146-813A-4D6E-906D-D30ABCB07183}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CosmeticApp.Presenter", "CosmeticApp.Presenter\CosmeticApp.Presenter.csproj", "{540DD146-813A-4D6E-906D-D30ABCB07183}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Cosmetic", "Cosmetic\Cosmetic.csproj", "{41779EFF-34FE-4668-A75F-5E0714DA830A}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CosmeticApp.DataAccessLayer", "CosmeticApp.DataAccessLayer\CosmeticApp.DataAccessLayer.csproj", "{1C56826B-C503-4ABC-9C66-BECA4AB753EB}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Bootstrap", "Bootstrap\Bootstrap.csproj", "{C37E604E-8C9A-4D55-90B7-62F6F974DE37}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -31,14 +33,6 @@ Global
 		{760E4006-A3FE-41E7-B24F-17575362B690}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{760E4006-A3FE-41E7-B24F-17575362B690}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{760E4006-A3FE-41E7-B24F-17575362B690}.Release|Any CPU.Build.0 = Release|Any CPU
-		{3CFE7B85-C530-45B0-9F21-852B0AB3B3A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{3CFE7B85-C530-45B0-9F21-852B0AB3B3A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{3CFE7B85-C530-45B0-9F21-852B0AB3B3A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{3CFE7B85-C530-45B0-9F21-852B0AB3B3A9}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E9E9C0C7-9DC8-47DF-8D38-2DA4CC5D61AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E9E9C0C7-9DC8-47DF-8D38-2DA4CC5D61AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E9E9C0C7-9DC8-47DF-8D38-2DA4CC5D61AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E9E9C0C7-9DC8-47DF-8D38-2DA4CC5D61AE}.Release|Any CPU.Build.0 = Release|Any CPU
 		{99084CC2-4C9B-4335-B027-7CBF31465F85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{99084CC2-4C9B-4335-B027-7CBF31465F85}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{99084CC2-4C9B-4335-B027-7CBF31465F85}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -51,6 +45,18 @@ Global
 		{540DD146-813A-4D6E-906D-D30ABCB07183}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{540DD146-813A-4D6E-906D-D30ABCB07183}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{540DD146-813A-4D6E-906D-D30ABCB07183}.Release|Any CPU.Build.0 = Release|Any CPU
+		{41779EFF-34FE-4668-A75F-5E0714DA830A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{41779EFF-34FE-4668-A75F-5E0714DA830A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{41779EFF-34FE-4668-A75F-5E0714DA830A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{41779EFF-34FE-4668-A75F-5E0714DA830A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C56826B-C503-4ABC-9C66-BECA4AB753EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C56826B-C503-4ABC-9C66-BECA4AB753EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C56826B-C503-4ABC-9C66-BECA4AB753EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C56826B-C503-4ABC-9C66-BECA4AB753EB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C37E604E-8C9A-4D55-90B7-62F6F974DE37}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C37E604E-8C9A-4D55-90B7-62F6F974DE37}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C37E604E-8C9A-4D55-90B7-62F6F974DE37}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C37E604E-8C9A-4D55-90B7-62F6F974DE37}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -45,3 +45,16 @@ C:\Users\89831\Laba3_\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\refint\Co
 C:\Users\89831\Laba3_\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.pdb
 C:\Users\89831\Laba3_\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.genruntimeconfig.cache
 C:\Users\89831\Laba3_\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\ref\CosmeticApp.WinForms.dll
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.csproj.AssemblyReference.cache
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.AddEditForm.resources
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.MainForm.resources
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.RepositorySelectionForm.resources
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.csproj.GenerateResource.cache
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.AssemblyInfoInputs.cache
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.AssemblyInfo.cs
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.csproj.CoreCompileInputs.cache
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.sourcelink.json
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.dll
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\refint\CosmeticApp.WinForms.dll
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows7.0\CosmeticApp.WinForms.pdb

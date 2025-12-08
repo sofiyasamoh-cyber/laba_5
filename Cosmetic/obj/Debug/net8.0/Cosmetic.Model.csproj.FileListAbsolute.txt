@@ -1,0 +1,15 @@
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\bin\Debug\net8.0\Cosmetic.Model.deps.json
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\bin\Debug\net8.0\Cosmetic.Model.runtimeconfig.json
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\bin\Debug\net8.0\Cosmetic.Model.dll
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\bin\Debug\net8.0\Cosmetic.Model.pdb
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\obj\Debug\net8.0\Cosmetic.Model.csproj.AssemblyReference.cache
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\obj\Debug\net8.0\Cosmetic.Model.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\obj\Debug\net8.0\Cosmetic.Model.AssemblyInfoInputs.cache
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\obj\Debug\net8.0\Cosmetic.Model.AssemblyInfo.cs
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\obj\Debug\net8.0\Cosmetic.Model.csproj.CoreCompileInputs.cache
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\obj\Debug\net8.0\Cosmetic.Model.sourcelink.json
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\obj\Debug\net8.0\Cosmetic.Model.dll
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\obj\Debug\net8.0\refint\Cosmetic.Model.dll
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\obj\Debug\net8.0\Cosmetic.Model.pdb
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\obj\Debug\net8.0\Cosmetic.Model.genruntimeconfig.cache
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\Cosmetic\obj\Debug\net8.0\ref\Cosmetic.Model.dll

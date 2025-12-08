@@ -1,46 +1,41 @@
-using System;
+п»їusing System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using CosmeticApp.Logic;
+using System.Collections.Generic;
 using CosmeticApp.Model;
+using CosmeticApp.Shared;
 
 namespace CosmeticApp.WinForms
 {
-    public partial class MainForm : Form
+    public partial class MainForm : Form, ICosmeticView
     {
-        private ICosmeticLogic _logic;
+        
+        public event EventHandler LoadRequested = null!;
+        public event EventHandler<int> CosmeticSelected = null!;
+        public event EventHandler<Cosmetic> CosmeticCreateRequested = null!;
+        public event EventHandler<Cosmetic> CosmeticUpdateRequested = null!;
+        public event EventHandler<int> CosmeticDeleteRequested = null!;
+        public event EventHandler<Brand> FilterByBrandRequested = null!;
+        public event EventHandler<decimal> FilterExpensiveRequested = null!;
 
-        /// <summary>
-        /// Инициализирует новый экземпляр главной формы
-        /// </summary>
-        /// <param name="cosmeticLogic">Объект бизнес-логики для работы с данными</param>
-        public MainForm(ICosmeticLogic cosmeticLogic)
+        public MainForm()
         {
             InitializeComponent();
-            _logic = cosmeticLogic;
             InitializeDataGridView();
-            LoadAllCosmetics();
             ApplyPinkTheme();
+
+            
+            this.Load += MainForm_Load;
         }
 
-        /// <summary>
-        /// Получает имя текущего репозитория для отображения в статусной строке
-        /// </summary>
-        /// <returns>Название репозитория</returns>
-        private string GetRepositoryName()
-        {
-            return "Entity Framework";
-        }
-
-        /// <summary>
-        /// Применяет розовую цветовую тему к элементам формы
-        /// </summary>
         private void ApplyPinkTheme()
         {
             this.BackColor = Color.FromArgb(255, 253, 245, 250);
+
             panelHeader.BackColor = Color.FromArgb(255, 219, 112, 147);
             labelHeader.ForeColor = Color.White;
+            labelHeader.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point);
 
             buttonAdd.BackColor = Color.FromArgb(255, 255, 105, 180);
             buttonUpdate.BackColor = Color.FromArgb(255, 255, 128, 171);
@@ -51,61 +46,161 @@ namespace CosmeticApp.WinForms
             buttonShowByBrand.BackColor = filterButtonColor;
             buttonShowExpensive.BackColor = filterButtonColor;
             buttonShowAll.BackColor = filterButtonColor;
+
+            var buttons = new[] {
+                buttonAdd, buttonUpdate, buttonDelete,
+                buttonFind, buttonShowByBrand, buttonShowExpensive, buttonShowAll
+            };
+
+            foreach (var button in buttons)
+            {
+                button.FlatStyle = FlatStyle.Flat;
+                button.FlatAppearance.BorderSize = 0;
+                button.ForeColor = Color.White;
+                button.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+                button.Cursor = Cursors.Hand;
+            }
         }
 
-        /// <summary>
-        /// Инициализирует DataGridView для отображения косметических продуктов
-        /// </summary>
         private void InitializeDataGridView()
         {
             dataGridViewCosmetics.AutoGenerateColumns = false;
             dataGridViewCosmetics.Columns.Clear();
+            dataGridViewCosmetics.BackgroundColor = Color.FromArgb(255, 253, 245, 250);
+            dataGridViewCosmetics.BorderStyle = BorderStyle.None;
+            dataGridViewCosmetics.EnableHeadersVisualStyles = false;
 
-            dataGridViewCosmetics.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "ID", DataPropertyName = "Id", Width = 50 });
-            dataGridViewCosmetics.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Название", DataPropertyName = "Name", Width = 150 });
-            dataGridViewCosmetics.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Бренд", DataPropertyName = "Brand", Width = 100 });
-            dataGridViewCosmetics.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Категория", DataPropertyName = "Category", Width = 120 });
-            dataGridViewCosmetics.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Цена", DataPropertyName = "Price", DefaultCellStyle = new DataGridViewCellStyle { Format = "C2" }, Width = 80 });
-            dataGridViewCosmetics.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Срок годности", DataPropertyName = "ExpiryInMonths", Width = 120 });
+            dataGridViewCosmetics.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                HeaderText = "ID",
+                DataPropertyName = "Id",
+                Width = 50
+            });
+            dataGridViewCosmetics.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                HeaderText = "РќР°Р·РІР°РЅРёРµ",
+                DataPropertyName = "Name",
+                Width = 150
+            });
+            dataGridViewCosmetics.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                HeaderText = "Р‘СЂРµРЅРґ",
+                DataPropertyName = "Brand",
+                Width = 100
+            });
+            dataGridViewCosmetics.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                HeaderText = "РљР°С‚РµРіРѕСЂРёСЏ",
+                DataPropertyName = "Category",
+                Width = 120
+            });
+            dataGridViewCosmetics.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                HeaderText = "Р¦РµРЅР°",
+                DataPropertyName = "Price",
+                DefaultCellStyle = new DataGridViewCellStyle { Format = "C2" },
+                Width = 80
+            });
+            dataGridViewCosmetics.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                HeaderText = "РЎСЂРѕРє РіРѕРґРЅРѕСЃС‚Рё",
+                DataPropertyName = "ExpiryInMonths",
+                Width = 120
+            });
 
             dataGridViewCosmetics.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridViewCosmetics.ReadOnly = true;
+            dataGridViewCosmetics.MultiSelect = false;
+            dataGridViewCosmetics.AllowUserToAddRows = false;
+            dataGridViewCosmetics.AllowUserToDeleteRows = false;
+            dataGridViewCosmetics.AllowUserToResizeRows = false;
         }
 
-        /// <summary>
-        /// Загружает все косметические продукты в DataGridView
-        /// </summary>
-        private void LoadAllCosmetics()
+        public void DisplayCosmetics(IEnumerable<Cosmetic> cosmetics)
         {
-            try
+            if (InvokeRequired)
             {
-                var cosmetics = _logic.GetAllCosmetics().ToList();
-                dataGridViewCosmetics.DataSource = cosmetics;
-                UpdateStatusBar();
+                Invoke(new Action<IEnumerable<Cosmetic>>(DisplayCosmetics), cosmetics);
+                return;
             }
-            catch (Exception ex)
+
+            var cosmeticsList = cosmetics?.ToList() ?? new List<Cosmetic>();
+            dataGridViewCosmetics.DataSource = cosmeticsList;
+            UpdateStatusBar(cosmeticsList.Count);
+        }
+
+        public void DisplayMessage(string message)
+        {
+            if (InvokeRequired)
             {
-                MessageBox.Show($"Ошибка загрузки: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Invoke(new Action<string>(DisplayMessage), message);
+                return;
+            }
+
+            MessageBox.Show(message, "РРЅС„РѕСЂРјР°С†РёСЏ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        public void DisplayError(string error)
+        {
+            if (InvokeRequired)
+            {
+                Invoke(new Action<string>(DisplayError), error);
+                return;
+            }
+
+            MessageBox.Show(error, "РћС€РёР±РєР°", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        public void ClearForm()
+        {
+            if (InvokeRequired)
+            {
+                Invoke(new Action(ClearForm));
+                return;
+            }
+
+            dataGridViewCosmetics.ClearSelection();
+        }
+
+        public void PopulateForm(Cosmetic cosmetic)
+        {
+            if (InvokeRequired)
+            {
+                Invoke(new Action<Cosmetic>(PopulateForm), cosmetic);
+                return;
+            }
+
+            if (cosmetic != null)
+            {
+                foreach (DataGridViewRow row in dataGridViewCosmetics.Rows)
+                {
+                    if (row.DataBoundItem is Cosmetic rowCosmetic && rowCosmetic.Id == cosmetic.Id)
+                    {
+                        row.Selected = true;
+                        dataGridViewCosmetics.FirstDisplayedScrollingRowIndex = row.Index;
+                        break;
+                    }
+                }
             }
         }
 
-        /// <summary>
-        /// Обновляет информацию в статусной строке
-        /// </summary>
-        private void UpdateStatusBar()
+        private void UpdateStatusBar(int itemCount)
         {
-            string repoName = GetRepositoryName();
-            int itemCount = dataGridViewCosmetics.Rows.Count;
-            statusLabel.Text = $"Репозиторий: {repoName} | Записей: {itemCount}";
+            statusLabel.Text = $"РџСЂРѕРґСѓРєС‚С‹: {itemCount}";
+        }
+
+        
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+            LoadRequested?.Invoke(this, EventArgs.Empty); 
         }
 
         private void buttonAdd_Click(object sender, EventArgs e)
         {
-            var addForm = new AddEditForm(_logic);
-            if (addForm.ShowDialog() == DialogResult.OK)
+            var addForm = new AddEditForm();
+            if (addForm.ShowDialog() == DialogResult.OK && addForm.Cosmetic != null)
             {
-                LoadAllCosmetics();
-                MessageBox.Show("Продукт успешно добавлен!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                CosmeticCreateRequested?.Invoke(this, addForm.Cosmetic);
             }
         }
 
@@ -113,16 +208,15 @@ namespace CosmeticApp.WinForms
         {
             if (dataGridViewCosmetics.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Выберите продукт для обновления.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                DisplayError("Р’С‹Р±РµСЂРёС‚Рµ РїСЂРѕРґСѓРєС‚ РґР»СЏ СЂРµРґР°РєС‚РёСЂРѕРІР°РЅРёСЏ.");
                 return;
             }
 
             var selectedCosmetic = (Cosmetic)dataGridViewCosmetics.SelectedRows[0].DataBoundItem;
-            var editForm = new AddEditForm(_logic, selectedCosmetic);
-            if (editForm.ShowDialog() == DialogResult.OK)
+            var editForm = new AddEditForm(selectedCosmetic);
+            if (editForm.ShowDialog() == DialogResult.OK && editForm.Cosmetic != null)
             {
-                LoadAllCosmetics();
-                MessageBox.Show("Продукт успешно обновлен!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                CosmeticUpdateRequested?.Invoke(this, editForm.Cosmetic);
             }
         }
 
@@ -130,78 +224,92 @@ namespace CosmeticApp.WinForms
         {
             if (dataGridViewCosmetics.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Выберите продукт для удаления.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                DisplayError("Р’С‹Р±РµСЂРёС‚Рµ РїСЂРѕРґСѓРєС‚ РґР»СЏ СѓРґР°Р»РµРЅРёСЏ.");
                 return;
             }
 
             var selectedCosmetic = (Cosmetic)dataGridViewCosmetics.SelectedRows[0].DataBoundItem;
-            var result = MessageBox.Show($"Удалить '{selectedCosmetic.Name}'?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            var result = MessageBox.Show(
+                $"Р’С‹ СѓРІРµСЂРµРЅС‹, С‡С‚Рѕ С…РѕС‚РёС‚Рµ СѓРґР°Р»РёС‚СЊ РїСЂРѕРґСѓРєС‚ '{selectedCosmetic.Name}'?",
+                "РџРѕРґС‚РІРµСЂР¶РґРµРЅРёРµ СѓРґР°Р»РµРЅРёСЏ",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
             if (result == DialogResult.Yes)
             {
-                try
-                {
-                    _logic.Delete(selectedCosmetic.Id);
-                    LoadAllCosmetics();
-                    MessageBox.Show("Продукт удален.", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                catch (ArgumentException ex)
-                {
-                    MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                CosmeticDeleteRequested?.Invoke(this, selectedCosmetic.Id);
             }
         }
 
         private void buttonFind_Click(object sender, EventArgs e)
         {
-            string input = Microsoft.VisualBasic.Interaction.InputBox("Введите ID продукта:", "Поиск по ID", "");
+            string input = Microsoft.VisualBasic.Interaction.InputBox("Р’РІРµРґРёС‚Рµ ID РїСЂРѕРґСѓРєС‚Р°:", "РџРѕРёСЃРє РїРѕ ID", "");
             if (int.TryParse(input, out int id))
             {
-                try
-                {
-                    var cosmetic = _logic.ReadById(id);
-                    dataGridViewCosmetics.DataSource = new[] { cosmetic }.ToList();
-                    UpdateStatusBar();
-                }
-                catch (ArgumentException ex)
-                {
-                    MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                CosmeticSelected?.Invoke(this, id);
+            }
+            else if (!string.IsNullOrEmpty(input))
+            {
+                DisplayError("РќРµРІРµСЂРЅС‹Р№ С„РѕСЂРјР°С‚ ID. Р’РІРµРґРёС‚Рµ С‡РёСЃР»Рѕ.");
             }
         }
 
+        
         private void buttonShowAll_Click(object sender, EventArgs e)
         {
-            LoadAllCosmetics();
+            LoadRequested?.Invoke(this, EventArgs.Empty); 
         }
 
         private void buttonShowByBrand_Click(object sender, EventArgs e)
         {
             var brands = Enum.GetValues(typeof(Brand)).Cast<Brand>().ToList();
             string brandList = string.Join("\n", brands.Select((b, i) => $"{i + 1}. {b}"));
-            string input = Microsoft.VisualBasic.Interaction.InputBox($"Выберите бренд:\n{brandList}", "Фильтр по бренду", "");
+            string input = Microsoft.VisualBasic.Interaction.InputBox(
+                $"Р’С‹Р±РµСЂРёС‚Рµ Р±СЂРµРЅРґ:\n{brandList}",
+                "Р¤РёР»СЊС‚СЂ РїРѕ Р±СЂРµРЅРґСѓ",
+                "");
 
             if (int.TryParse(input, out int brandIndex) && brandIndex > 0 && brandIndex <= brands.Count)
             {
                 Brand selectedBrand = brands[brandIndex - 1];
-                var cosmetics = _logic.GetCosmeticsByBrand(selectedBrand).ToList();
-                dataGridViewCosmetics.DataSource = cosmetics;
-                UpdateStatusBar();
+                FilterByBrandRequested?.Invoke(this, selectedBrand);
+            }
+            else if (!string.IsNullOrEmpty(input))
+            {
+                DisplayError("РќРµРІРµСЂРЅС‹Р№ РІС‹Р±РѕСЂ Р±СЂРµРЅРґР°.");
             }
         }
 
         private void buttonShowExpensive_Click(object sender, EventArgs e)
         {
-            string input = Microsoft.VisualBasic.Interaction.InputBox("Введите пороговую цену:", "Дорогие продукты", "1500");
+            string input = Microsoft.VisualBasic.Interaction.InputBox("Р’РІРµРґРёС‚Рµ РјРёРЅРёРјР°Р»СЊРЅСѓСЋ С†РµРЅСѓ:", "Р”РѕСЂРѕРіРёРµ РїСЂРѕРґСѓРєС‚С‹", "1500");
             if (decimal.TryParse(input, out decimal threshold))
             {
-                var cosmetics = _logic.GetExpensiveCosmetics(threshold).ToList();
-                dataGridViewCosmetics.DataSource = cosmetics;
-                UpdateStatusBar();
+                FilterExpensiveRequested?.Invoke(this, threshold);
+            }
+            else if (!string.IsNullOrEmpty(input))
+            {
+                DisplayError("РќРµРІРµСЂРЅС‹Р№ С„РѕСЂРјР°С‚ С†РµРЅС‹.");
             }
         }
 
         private void labelHeader_Click(object sender, EventArgs e)
         {
+            // РџСѓСЃС‚РѕР№ РјРµС‚РѕРґ РґР»СЏ РґРёР·Р°Р№РЅРµСЂР°
+        }
+
+        private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            var result = MessageBox.Show(
+                "Р’С‹ СѓРІРµСЂРµРЅС‹, С‡С‚Рѕ С…РѕС‚РёС‚Рµ РІС‹Р№С‚Рё РёР· РїСЂРёР»РѕР¶РµРЅРёСЏ?",
+                "РџРѕРґС‚РІРµСЂР¶РґРµРЅРёРµ РІС‹С…РѕРґР°",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.No)
+            {
+                e.Cancel = true;
+            }
         }
     }
 }

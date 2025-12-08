@@ -1,50 +1,35 @@
-using System;
-using System.Windows.Forms;
-using Ninject;
-using CosmeticApp.Logic;
-using CosmeticApp.Presenter; 
-using CosmeticApp.Shared;    
+//using System;
+//using System.Windows.Forms;
+//using CosmeticApp.Bootstrap;
+//using CosmeticApp.Presenter;
+//using CosmeticApp.Shared;
 
+//namespace CosmeticApp.WinForms
+//{
+//    internal static class Program
+//    {
+//        [STAThread]
+//        static void Main()
+//        {
+//            Application.EnableVisualStyles();
+//            Application.SetCompatibleTextRenderingDefault(false);
 
-namespace CosmeticApp.WinForms
-{
-    /// <summary>
-    /// Главный класс приложения, содержащий точку входа
-    /// </summary>
-    internal static class Program
-    {
-        /// <summary>
-        /// Главная точка входа для приложения
-        /// </summary>
-        [STAThread]
-        static void Main()
-        {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
+//            string selectedRepository = ShowRepositorySelection();
 
-            string selectedRepository = ShowRepositorySelection();
+//            var mainForm = new MainForm();
 
-            var kernel = new StandardKernel(new Logic.RepositoryModule(selectedRepository));
+//            // Просто создаем презентер - он автоматически свяжется с формой
+//            ApplicationRunner.CreatePresenter(mainForm, selectedRepository);
 
-            var logic = kernel.Get<ICosmeticLogic>();
+//            Application.Run(mainForm);
+//        }
 
-            Application.Run(new MainForm(logic));
-        }
-
-        /// <summary>
-        /// Отображает форму выбора репозитория и возвращает выбранный тип
-        /// </summary>
-        /// <returns>Тип выбранного репозитория</returns>
-        private static string ShowRepositorySelection()
-        {
-            using (var form = new RepositorySelectionForm())
-            {
-                if (form.ShowDialog() == DialogResult.OK)
-                {
-                    return form.SelectedRepository;
-                }
-                return "EntityFramework";
-            }
-        }
-    }
-}
+//        private static string ShowRepositorySelection()
+//        {
+//            using (var form = new RepositorySelectionForm())
+//            {
+//                return form.ShowDialog() == DialogResult.OK ? form.SelectedRepository : "EntityFramework";
+//            }
+//        }
+//    }
+//}

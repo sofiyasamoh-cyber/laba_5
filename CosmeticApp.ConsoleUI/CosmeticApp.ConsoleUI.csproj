@@ -1,22 +1,18 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="EntityFramework" Version="6.5.1" />
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.10" />
-    <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\CosmeticApp.DataAccessLayer\CosmeticApp.DataAccessLayer.csproj" />
-    <ProjectReference Include="..\CosmeticApp.Logic\CosmeticApp.Logic.csproj" />
-    <ProjectReference Include="..\Cosmetic\CosmeticApp.Model.csproj" />
-  </ItemGroup>
-
+﻿<!-- CosmeticApp.ConsoleUI.csproj -->
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>Library</OutputType>
+		<!-- Вместо Exe -->
+		<TargetFramework>net8.0</TargetFramework>
+		<!-- Или ваша версия -->
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\CosmeticApp.DataAccessLayer\CosmeticApp.DataAccessLayer.csproj" />
+	  <ProjectReference Include="..\CosmeticApp.Logic\CosmeticApp.Logic.csproj" />
+	  <ProjectReference Include="..\CosmeticApp.Presenter\CosmeticApp.Presenter.csproj" />
+	  <ProjectReference Include="..\CosmeticApp.Shared\CosmeticApp.Shared.csproj" />
+	  <ProjectReference Include="..\Cosmetic\Cosmetic.csproj" />
+	</ItemGroup>
 </Project>

@@ -2,7 +2,6 @@
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using CosmeticApp.Logic;
 using CosmeticApp.Model;
 
 namespace CosmeticApp.WinForms
@@ -12,24 +11,21 @@ namespace CosmeticApp.WinForms
     /// </summary>
     public partial class AddEditForm : Form
     {
-        private readonly ICosmeticLogic _logic;
-        private readonly Cosmetic _cosmetic;
+        private readonly Cosmetic? _cosmetic;
         private readonly bool _isEditMode;
 
         /// <summary>
         /// Получает созданный или отредактированный косметический продукт
         /// </summary>
-        public Cosmetic Cosmetic { get; private set; }
+        public Cosmetic? Cosmetic { get; private set; }
 
         /// <summary>
         /// Инициализирует новый экземпляр формы AddEditForm
         /// </summary>
-        /// <param name="logic">Логика работы с косметическими продуктами</param>
         /// <param name="cosmetic">Существующий продукт для редактирования (null для создания нового)</param>
-        public AddEditForm(ICosmeticLogic logic, Cosmetic cosmetic = null)
+        public AddEditForm(Cosmetic? cosmetic = null)
         {
             InitializeComponent();
-            _logic = logic;
             _cosmetic = cosmetic;
             _isEditMode = cosmetic != null;
             InitializeForm();
@@ -41,11 +37,9 @@ namespace CosmeticApp.WinForms
         /// </summary>
         private void ApplyPinkTheme()
         {
-            // Розовая цветовая схема
             panelMain.BackColor = Color.FromArgb(255, 253, 245, 250);
             labelTitle.BackColor = Color.FromArgb(255, 199, 21, 133);
 
-            // Стиль меток
             foreach (Control control in panelMain.Controls)
             {
                 if (control is Label label && label != labelTitle)
@@ -54,7 +48,6 @@ namespace CosmeticApp.WinForms
                 }
             }
 
-            // Стиль кнопок
             buttonSave.BackColor = Color.FromArgb(255, 255, 105, 180);
             buttonSave.ForeColor = Color.White;
             buttonSave.FlatStyle = FlatStyle.Flat;
@@ -65,7 +58,6 @@ namespace CosmeticApp.WinForms
             buttonCancel.FlatStyle = FlatStyle.Flat;
             buttonCancel.FlatAppearance.BorderSize = 0;
 
-            // Стиль контролов ввода
             textBoxName.BorderStyle = BorderStyle.FixedSingle;
             comboBoxBrand.FlatStyle = FlatStyle.Flat;
             comboBoxCategory.FlatStyle = FlatStyle.Flat;
@@ -79,10 +71,10 @@ namespace CosmeticApp.WinForms
             comboBoxBrand.DataSource = Enum.GetValues(typeof(Brand)).Cast<Brand>().ToList();
             comboBoxCategory.DataSource = Enum.GetValues(typeof(Category)).Cast<Category>().ToList();
 
-            if (_isEditMode)
+            if (_isEditMode && _cosmetic != null)
             {
                 this.Text = "Редактирование продукта";
-                labelTitle.Text = "✏️ Редактирование продукта";
+                labelTitle.Text = "Редактирование продукта";
                 textBoxName.Text = _cosmetic.Name;
                 numericUpDownPrice.Value = _cosmetic.Price;
                 numericUpDownExpiry.Value = _cosmetic.ExpiryInMonths;
@@ -92,7 +84,7 @@ namespace CosmeticApp.WinForms
             else
             {
                 this.Text = "Добавление нового продукта";
-                labelTitle.Text = "➕ Добавление нового продукта";
+                labelTitle.Text = "Добавление нового продукта";
             }
         }
 
@@ -104,41 +96,30 @@ namespace CosmeticApp.WinForms
             string name = textBoxName.Text.Trim();
             decimal price = numericUpDownPrice.Value;
             int expiry = (int)numericUpDownExpiry.Value;
-            Brand brand = (Brand)comboBoxBrand.SelectedItem;
-            Category category = (Category)comboBoxCategory.SelectedItem;
+            Brand brand = (Brand)(comboBoxBrand.SelectedItem ?? Brand.Loreal);
+            Category category = (Category)(comboBoxCategory.SelectedItem ?? Category.Помада);
 
             if (string.IsNullOrEmpty(name))
             {
-                MessageBox.Show("Название не может быть пустым.", "Ошибка",
-                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Название не может быть пустым.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 textBoxName.Focus();
                 return;
             }
 
-            try
+            if (_isEditMode && _cosmetic != null)
             {
-                if (_isEditMode)
+                Cosmetic = new Cosmetic(name, brand, category, price, expiry)
                 {
-                    Cosmetic = new Cosmetic(name, brand, category, price, expiry)
-                    {
-                        Id = _cosmetic.Id
-                    };
-                    _logic.Update(Cosmetic);
-                }
-                else
-                {
-                    Cosmetic = new Cosmetic(name, brand, category, price, expiry);
-                    _logic.Create(Cosmetic);
-                }
+                    Id = _cosmetic.Id
+                };
+            }
+            else
+            {
+                Cosmetic = new Cosmetic(name, brand, category, price, expiry);
+            }
 
-                this.DialogResult = DialogResult.OK;
-                this.Close();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ошибка при сохранении: {ex.Message}", "Ошибка",
-                              MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            this.DialogResult = DialogResult.OK;
+            this.Close();
         }
 
         /// <summary>

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using CosmeticApp.Logic;
 using CosmeticApp.Model;
@@ -6,34 +7,23 @@ using CosmeticApp.Shared;
 
 namespace CosmeticApp.Presenter
 {
-    /// <summary>
-    /// Presenter для управления взаимодействием между View и бизнес-логикой
-    /// </summary>
     public class CosmeticPresenter
     {
         private readonly ICosmeticView _view;
-        private readonly ICosmeticLogic _cosmeticLogic;
+        private readonly ICosmeticLogic _logic;
 
-        /// <summary>
-        /// Инициализирует новый экземпляр класса CosmeticPresenter
-        /// </summary>
-        /// <param name="view">Представление для отображения данных</param>
-        /// <param name="cosmeticLogic">Бизнес-логика для работы с косметическими продуктами</param>
-        /// <exception cref="ArgumentNullException">Выбрасывается, если view или cosmeticLogic равны null</exception>
-        public CosmeticPresenter(ICosmeticView view, ICosmeticLogic cosmeticLogic)
+        public CosmeticPresenter(ICosmeticView view, ICosmeticLogic logic)
         {
             _view = view ?? throw new ArgumentNullException(nameof(view));
-            _cosmeticLogic = cosmeticLogic ?? throw new ArgumentNullException(nameof(cosmeticLogic));
+            _logic = logic ?? throw new ArgumentNullException(nameof(logic));
 
             SubscribeToViewEvents();
+            InitializeData();
         }
 
-        /// <summary>
-        /// Подписывается на события представления
-        /// </summary>
         private void SubscribeToViewEvents()
         {
-            _view.LoadCosmeticsRequested += OnLoadCosmeticsRequested;
+            _view.LoadRequested += OnLoadRequested;
             _view.CosmeticSelected += OnCosmeticSelected;
             _view.CosmeticCreateRequested += OnCosmeticCreateRequested;
             _view.CosmeticUpdateRequested += OnCosmeticUpdateRequested;
@@ -42,31 +32,49 @@ namespace CosmeticApp.Presenter
             _view.FilterExpensiveRequested += OnFilterExpensiveRequested;
         }
 
-        /// <summary>
-        /// Обрабатывает событие запроса загрузки всех косметических продуктов
-        /// </summary>
-        private void OnLoadCosmeticsRequested(object? sender, EventArgs eventArgs)
+        private void InitializeData()
         {
-            try
+            SeedData();
+            RefreshCosmeticsList();
+        }
+
+        private void SeedData()
+        {
+            if (!_logic.GetAllCosmetics().Any())
             {
-                var cosmetics = _cosmeticLogic.GetAllCosmetics();
-                _view.DisplayCosmetics(cosmetics);
-                _view.DisplayMessage("Данные успешно загружены");
-            }
-            catch (Exception exception)
-            {
-                _view.DisplayError($"Ошибка загрузки: {exception.Message}");
+                _logic.Create(new Cosmetic("Superstay Matte Ink", Brand.Maybelline, Category.Помада, 899m, 24));
+                _logic.Create(new Cosmetic("Pro Filt'r Soft Matte Foundation", Brand.Fenty_Beauty, Category.Тональный_крем, 4200m, 36));
+                _logic.Create(new Cosmetic("Volume Express Mascara", Brand.Maybelline, Category.Тушь, 650m, 12));
+                _logic.Create(new Cosmetic("Soft Matte Complete Concealer", Brand.NYX, Category.Консилер, 550m, 18));
             }
         }
 
-        /// <summary>
-        /// Обрабатывает событие выбора конкретного косметического продукта
-        /// </summary>
-        private void OnCosmeticSelected(object? sender, int cosmeticId)
+        private void RefreshCosmeticsList()
+        {
+            var cosmetics = _logic.GetAllCosmetics();
+            _view.DisplayCosmetics(cosmetics);
+        }
+
+        #region Обработчики событий
+
+        private void OnLoadRequested(object? sender, EventArgs e)
         {
             try
             {
-                var cosmetic = _cosmeticLogic.ReadById(cosmeticId);
+                RefreshCosmeticsList();
+                _view.DisplayMessage("Данные загружены");
+            }
+            catch (Exception ex)
+            {
+                _view.DisplayError($"Ошибка загрузки: {ex.Message}");
+            }
+        }
+
+        private void OnCosmeticSelected(object? sender, int id)
+        {
+            try
+            {
+                var cosmetic = _logic.ReadById(id);
                 if (cosmetic != null)
                 {
                     _view.PopulateForm(cosmetic);
@@ -76,127 +84,99 @@ namespace CosmeticApp.Presenter
                     _view.DisplayError("Продукт не найден");
                 }
             }
-            catch (Exception exception)
+            catch (Exception ex)
             {
-                _view.DisplayError($"Ошибка поиска: {exception.Message}");
+                _view.DisplayError($"Ошибка поиска: {ex.Message}");
             }
         }
 
-        /// <summary>
-        /// Обрабатывает событие запроса создания нового косметического продукта
-        /// </summary>
         private void OnCosmeticCreateRequested(object? sender, Cosmetic cosmetic)
         {
             try
             {
                 ValidateCosmetic(cosmetic);
-                _cosmeticLogic.Create(cosmetic);
-                _view.ClearForm();
-                _view.DisplayMessage("Продукт успешно создан");
+                _logic.Create(cosmetic);
                 RefreshCosmeticsList();
+                _view.ClearForm();
+                _view.DisplayMessage("Продукт создан");
             }
-            catch (Exception exception)
+            catch (Exception ex)
             {
-                _view.DisplayError($"Ошибка создания: {exception.Message}");
+                _view.DisplayError($"Ошибка создания: {ex.Message}");
             }
         }
 
-        /// <summary>
-        /// Обрабатывает событие запроса обновления существующего косметического продукта
-        /// </summary>
         private void OnCosmeticUpdateRequested(object? sender, Cosmetic cosmetic)
         {
             try
             {
                 ValidateCosmetic(cosmetic);
-                _cosmeticLogic.Update(cosmetic);
-                _view.ClearForm();
-                _view.DisplayMessage("Продукт успешно обновлен");
+                _logic.Update(cosmetic);
                 RefreshCosmeticsList();
+                _view.ClearForm();
+                _view.DisplayMessage("Продукт обновлен");
             }
-            catch (Exception exception)
+            catch (Exception ex)
             {
-                _view.DisplayError($"Ошибка обновления: {exception.Message}");
+                _view.DisplayError($"Ошибка обновления: {ex.Message}");
             }
         }
 
-        /// <summary>
-        /// Обрабатывает событие запроса удаления косметического продукта
-        /// </summary>
-        private void OnCosmeticDeleteRequested(object? sender, int cosmeticId)
+        private void OnCosmeticDeleteRequested(object? sender, int id)
         {
             try
             {
-                _cosmeticLogic.Delete(cosmeticId);
-                _view.ClearForm();
-                _view.DisplayMessage("Продукт успешно удален");
+                _logic.Delete(id);
                 RefreshCosmeticsList();
+                _view.ClearForm();
+                _view.DisplayMessage("Продукт удален");
             }
-            catch (Exception exception)
+            catch (Exception ex)
             {
-                _view.DisplayError($"Ошибка удаления: {exception.Message}");
+                _view.DisplayError($"Ошибка удаления: {ex.Message}");
             }
         }
 
-        /// <summary>
-        /// Обрабатывает событие фильтрации продуктов по бренду
-        /// </summary>
         private void OnFilterByBrandRequested(object? sender, Brand brand)
         {
             try
             {
-                var cosmetics = _cosmeticLogic.GetCosmeticsByBrand(brand);
+                var cosmetics = _logic.GetCosmeticsByBrand(brand);
                 _view.DisplayCosmetics(cosmetics);
-                _view.DisplayMessage($"Отфильтровано по бренду: {brand}");
+                _view.DisplayMessage($"Фильтр по бренду: {brand}");
             }
-            catch (Exception exception)
+            catch (Exception ex)
             {
-                _view.DisplayError($"Ошибка фильтрации: {exception.Message}");
+                _view.DisplayError($"Ошибка фильтрации: {ex.Message}");
             }
         }
 
-        /// <summary>
-        /// Обрабатывает событие фильтрации дорогих продуктов
-        /// </summary>
         private void OnFilterExpensiveRequested(object? sender, decimal priceThreshold)
         {
             try
             {
-                var cosmetics = _cosmeticLogic.GetExpensiveCosmetics(priceThreshold);
+                var cosmetics = _logic.GetExpensiveCosmetics(priceThreshold);
                 _view.DisplayCosmetics(cosmetics);
-                _view.DisplayMessage($"Отфильтрованы дорогие продукты (>{priceThreshold:C})");
+                _view.DisplayMessage($"Фильтр: дороже {priceThreshold:C}");
             }
-            catch (Exception exception)
+            catch (Exception ex)
             {
-                _view.DisplayError($"Ошибка фильтрации: {exception.Message}");
+                _view.DisplayError($"Ошибка фильтрации: {ex.Message}");
             }
         }
 
-        /// <summary>
-        /// Обновляет список косметических продуктов в представлении
-        /// </summary>
-        private void RefreshCosmeticsList()
-        {
-            var cosmetics = _cosmeticLogic.GetAllCosmetics();
-            _view.DisplayCosmetics(cosmetics);
-        }
+        #endregion
 
-        /// <summary>
-        /// Проверяет валидность данных косметического продукта
-        /// </summary>
-        /// <param name="cosmetic">Косметический продукт для проверки</param>
-        /// <exception cref="ArgumentNullException">Выбрасывается, если cosmetic равен null</exception>
-        /// <exception cref="ArgumentException">Выбрасывается, если данные продукта невалидны</exception>
         private void ValidateCosmetic(Cosmetic cosmetic)
         {
             if (cosmetic == null)
-                throw new ArgumentNullException(nameof(cosmetic), "Продукт не может быть null");
+                throw new ArgumentNullException(nameof(cosmetic));
 
             if (string.IsNullOrWhiteSpace(cosmetic.Name))
-                throw new ArgumentException("Название продукта не может быть пустым");
+                throw new ArgumentException("Название не может быть пустым");
 
             if (cosmetic.Price <= 0)
-                throw new ArgumentException("Цена продукта должна быть положительной");
+                throw new ArgumentException("Цена должна быть положительной");
 
             if (cosmetic.ExpiryInMonths <= 0)
                 throw new ArgumentException("Срок годности должен быть положительным");

@@ -1,4 +1,6 @@
-﻿namespace CosmeticApp.Model
+﻿using CosmeticApp.Model;
+
+namespace CosmeticApp.Model
 {
     /// <summary>
     /// Интерфейс для доменных объектов, имеющих идентификатор

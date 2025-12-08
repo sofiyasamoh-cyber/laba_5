@@ -13,7 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CosmeticApp.DataAccessLayer\CosmeticApp.DataAccessLayer.csproj" />
-    <ProjectReference Include="..\Cosmetic\CosmeticApp.Model.csproj" />
+    <ProjectReference Include="..\Cosmetic\Cosmetic.csproj" />
   </ItemGroup>
 
 </Project>
