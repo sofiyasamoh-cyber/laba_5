@@ -113,3 +113,7 @@ C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinFo
 C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows\CosmeticApp.WinForms.pdb
 C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows\CosmeticApp.WinForms.genruntimeconfig.cache
 C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\obj\Debug\net8.0-windows\ref\CosmeticApp.WinForms.dll
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\bin\Debug\net8.0-windows\CosmeticApp.Logic.dll
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\bin\Debug\net8.0-windows\CosmeticApp.Presenter.dll
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\bin\Debug\net8.0-windows\CosmeticApp.Logic.pdb
+C:\Users\89831\OneDrive\Документы\АИС\CosmeticApp4\CosmeticApp.WinForms\bin\Debug\net8.0-windows\CosmeticApp.Presenter.pdb

@@ -8,4 +8,11 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\CosmeticApp.DataAccessLayer\CosmeticApp.DataAccessLayer.csproj" />
+	  <ProjectReference Include="..\CosmeticApp.Logic\CosmeticApp.Logic.csproj" />
+	  <ProjectReference Include="..\CosmeticApp.Presenter\CosmeticApp.Presenter.csproj" />
+	  <ProjectReference Include="..\CosmeticApp.Shared\CosmeticApp.Shared.csproj" />
+	  <ProjectReference Include="..\Cosmetic\Cosmetic.csproj" />
+	</ItemGroup>
 </Project>
