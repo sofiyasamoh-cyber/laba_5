@@ -1,20 +1,24 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Bootstrap\\Bootstrap.csproj": {}
+    "C:\\АИС2\\CosmeticApp5\\Bootstrap\\Bootstrap.csproj": {}
   },
   "projects": {
-    "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Bootstrap\\Bootstrap.csproj": {
+    "C:\\АИС2\\CosmeticApp5\\Bootstrap\\Bootstrap.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Bootstrap\\Bootstrap.csproj",
+        "projectUniqueName": "C:\\АИС2\\CosmeticApp5\\Bootstrap\\Bootstrap.csproj",
         "projectName": "Bootstrap",
-        "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Bootstrap\\Bootstrap.csproj",
-        "packagesPath": "C:\\Users\\89831\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Bootstrap\\obj\\",
+        "projectPath": "C:\\АИС2\\CosmeticApp5\\Bootstrap\\Bootstrap.csproj",
+        "packagesPath": "C:\\Users\\Samoh_23jzmt3\\.nuget\\packages\\",
+        "outputPath": "C:\\АИС2\\CosmeticApp5\\Bootstrap\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\89831\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Samoh_23jzmt3\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -22,29 +26,33 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0-windows7.0": {
             "targetAlias": "net8.0-windows",
             "projectReferences": {
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.ConsoleUI\\CosmeticApp.ConsoleUI.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.ConsoleUI\\CosmeticApp.ConsoleUI.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.ConsoleUI\\CosmeticApp.ConsoleUI.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.ConsoleUI\\CosmeticApp.ConsoleUI.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.WinForms\\CosmeticApp.WinForms.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.WinForms\\CosmeticApp.WinForms.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.WinForms\\CosmeticApp.WinForms.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.WinForms\\CosmeticApp.WinForms.csproj"
+              },
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.WPF\\CosmeticApp.WPF.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.WPF\\CosmeticApp.WPF.csproj"
               }
             }
           }
@@ -58,7 +66,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0-windows7.0": {
@@ -88,21 +97,25 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.ConsoleUI\\CosmeticApp.ConsoleUI.csproj": {
+    "C:\\АИС2\\CosmeticApp5\\CosmeticApp.ConsoleUI\\CosmeticApp.ConsoleUI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.ConsoleUI\\CosmeticApp.ConsoleUI.csproj",
+        "projectUniqueName": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.ConsoleUI\\CosmeticApp.ConsoleUI.csproj",
         "projectName": "CosmeticApp.ConsoleUI",
-        "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.ConsoleUI\\CosmeticApp.ConsoleUI.csproj",
-        "packagesPath": "C:\\Users\\89831\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.ConsoleUI\\obj\\",
+        "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.ConsoleUI\\CosmeticApp.ConsoleUI.csproj",
+        "packagesPath": "C:\\Users\\Samoh_23jzmt3\\.nuget\\packages\\",
+        "outputPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.ConsoleUI\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\89831\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Samoh_23jzmt3\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -110,26 +123,18 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj"
-              },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj"
-              },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj"
-              },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj"
+              "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj"
               }
             }
           }
@@ -143,7 +148,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
@@ -164,21 +170,25 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj": {
+    "C:\\АИС2\\CosmeticApp5\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj",
+        "projectUniqueName": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj",
         "projectName": "CosmeticApp.DataAccessLayer",
-        "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj",
-        "packagesPath": "C:\\Users\\89831\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\obj\\",
+        "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj",
+        "packagesPath": "C:\\Users\\Samoh_23jzmt3\\.nuget\\packages\\",
+        "outputPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.DataAccessLayer\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\89831\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Samoh_23jzmt3\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -186,14 +196,15 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj"
+              "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj"
               }
             }
           }
@@ -207,7 +218,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
@@ -246,21 +258,25 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj": {
+    "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj",
+        "projectUniqueName": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj",
         "projectName": "CosmeticApp.Logic",
-        "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj",
-        "packagesPath": "C:\\Users\\89831\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Logic\\obj\\",
+        "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj",
+        "packagesPath": "C:\\Users\\Samoh_23jzmt3\\.nuget\\packages\\",
+        "outputPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Logic\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\89831\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Samoh_23jzmt3\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -268,17 +284,18 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj"
+              "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj"
               }
             }
           }
@@ -292,7 +309,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
@@ -323,21 +341,25 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj": {
+    "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj",
+        "projectUniqueName": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj",
         "projectName": "CosmeticApp.Presenter",
-        "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj",
-        "packagesPath": "C:\\Users\\89831\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Presenter\\obj\\",
+        "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj",
+        "packagesPath": "C:\\Users\\Samoh_23jzmt3\\.nuget\\packages\\",
+        "outputPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Presenter\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\89831\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Samoh_23jzmt3\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -345,23 +367,24 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj"
+              "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj"
               }
             }
           }
@@ -375,7 +398,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
@@ -402,21 +426,25 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj": {
+    "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj",
+        "projectUniqueName": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj",
         "projectName": "CosmeticApp.Shared",
-        "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj",
-        "packagesPath": "C:\\Users\\89831\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Shared\\obj\\",
+        "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj",
+        "packagesPath": "C:\\Users\\Samoh_23jzmt3\\.nuget\\packages\\",
+        "outputPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\89831\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Samoh_23jzmt3\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -424,14 +452,15 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj"
+              "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj"
               }
             }
           }
@@ -445,7 +474,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
@@ -466,21 +496,25 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.WinForms\\CosmeticApp.WinForms.csproj": {
+    "C:\\АИС2\\CosmeticApp5\\CosmeticApp.WinForms\\CosmeticApp.WinForms.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.WinForms\\CosmeticApp.WinForms.csproj",
+        "projectUniqueName": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.WinForms\\CosmeticApp.WinForms.csproj",
         "projectName": "CosmeticApp.WinForms",
-        "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.WinForms\\CosmeticApp.WinForms.csproj",
-        "packagesPath": "C:\\Users\\89831\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.WinForms\\obj\\",
+        "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.WinForms\\CosmeticApp.WinForms.csproj",
+        "packagesPath": "C:\\Users\\Samoh_23jzmt3\\.nuget\\packages\\",
+        "outputPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.WinForms\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\89831\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Samoh_23jzmt3\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -488,26 +522,30 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0-windows7.0": {
             "targetAlias": "net8.0-windows",
             "projectReferences": {
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.ConsoleUI\\CosmeticApp.ConsoleUI.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.ConsoleUI\\CosmeticApp.ConsoleUI.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.DataAccessLayer\\CosmeticApp.DataAccessLayer.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Logic\\CosmeticApp.Logic.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj"
               },
-              "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj": {
-                "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj"
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj"
+              },
+              "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj"
               }
             }
           }
@@ -521,7 +559,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0-windows7.0": {
@@ -545,21 +584,110 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj": {
+    "C:\\АИС2\\CosmeticApp5\\CosmeticApp.WPF\\CosmeticApp.WPF.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj",
-        "projectName": "Cosmetic",
-        "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj",
-        "packagesPath": "C:\\Users\\89831\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\obj\\",
+        "projectUniqueName": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.WPF\\CosmeticApp.WPF.csproj",
+        "projectName": "CosmeticApp.WPF",
+        "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.WPF\\CosmeticApp.WPF.csproj",
+        "packagesPath": "C:\\Users\\Samoh_23jzmt3\\.nuget\\packages\\",
+        "outputPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.WPF\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\89831\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Samoh_23jzmt3\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Presenter\\CosmeticApp.Presenter.csproj"
+              },
+              "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\CosmeticApp.Shared\\CosmeticApp.Shared.csproj"
+              },
+              "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj": {
+                "projectPath": "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "Ninject": {
+              "target": "Package",
+              "version": "[3.3.6, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App.WPF": {
+              "privateAssets": "none"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj",
+        "projectName": "Cosmetic",
+        "projectPath": "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj",
+        "packagesPath": "C:\\Users\\Samoh_23jzmt3\\.nuget\\packages\\",
+        "outputPath": "C:\\АИС2\\CosmeticApp5\\Cosmetic\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\Samoh_23jzmt3\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -567,6 +695,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -584,7 +713,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
@@ -619,7 +749,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

@@ -644,19 +644,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\89831\\.nuget\\packages\\": {}
+    "C:\\Users\\Samoh_23jzmt3\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj",
+      "projectUniqueName": "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj",
       "projectName": "Cosmetic",
-      "projectPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\Cosmetic.csproj",
-      "packagesPath": "C:\\Users\\89831\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\89831\\OneDrive\\Документы\\АИС\\CosmeticApp4\\Cosmetic\\obj\\",
+      "projectPath": "C:\\АИС2\\CosmeticApp5\\Cosmetic\\Cosmetic.csproj",
+      "packagesPath": "C:\\Users\\Samoh_23jzmt3\\.nuget\\packages\\",
+      "outputPath": "C:\\АИС2\\CosmeticApp5\\Cosmetic\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "C:\\Users\\89831\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Samoh_23jzmt3\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -664,6 +669,7 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -681,7 +687,8 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "9.0.300"
     },
     "frameworks": {
       "net8.0": {
@@ -716,7 +723,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

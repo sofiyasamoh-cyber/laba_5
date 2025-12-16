@@ -9,6 +9,7 @@
       "CosmeticApp.WinForms/1.0.0": {
         "dependencies": {
           "Cosmetic": "1.0.0",
+          "CosmeticApp.ConsoleUI": "1.0.0",
           "CosmeticApp.DataAccessLayer": "1.0.0",
           "CosmeticApp.Logic": "1.0.0",
           "CosmeticApp.Presenter": "1.0.0",
@@ -231,7 +232,19 @@
         },
         "runtime": {
           "Cosmetic.dll": {
-            "assemblyVersion": "1.0.0",
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "CosmeticApp.ConsoleUI/1.0.0": {
+        "dependencies": {
+          "Cosmetic": "1.0.0",
+          "CosmeticApp.Shared": "1.0.0"
+        },
+        "runtime": {
+          "CosmeticApp.ConsoleUI.dll": {
+            "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
         }
@@ -246,7 +259,7 @@
         },
         "runtime": {
           "CosmeticApp.DataAccessLayer.dll": {
-            "assemblyVersion": "1.0.0",
+            "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
         }
@@ -260,7 +273,7 @@
         },
         "runtime": {
           "CosmeticApp.Logic.dll": {
-            "assemblyVersion": "1.0.0",
+            "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
         }
@@ -275,7 +288,7 @@
         },
         "runtime": {
           "CosmeticApp.Presenter.dll": {
-            "assemblyVersion": "1.0.0",
+            "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
         }
@@ -286,7 +299,7 @@
         },
         "runtime": {
           "CosmeticApp.Shared.dll": {
-            "assemblyVersion": "1.0.0",
+            "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
         }
@@ -468,6 +481,11 @@
       "hashPath": "system.threading.tasks.4.3.0.nupkg.sha512"
     },
     "Cosmetic/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CosmeticApp.ConsoleUI/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

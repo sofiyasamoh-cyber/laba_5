@@ -1,20 +1,17 @@
 ﻿using System;
-using System.Windows.Forms;
-using CosmeticApp.Bootstrap;
+using System.Windows;
 
 namespace CosmeticApp.Bootstrap
 {
     class Program
     {
-        [STAThread] 
+        [STAThread]
         static void Main()
         {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-
             Console.WriteLine("=== ЗАПУСК ПРИЛОЖЕНИЯ ===");
             Console.WriteLine("1. Консольное приложение");
             Console.WriteLine("2. Windows Forms приложение");
+            Console.WriteLine("3. WPF приложение (MVVM)");
             Console.Write("Выберите режим: ");
 
             var choice = Console.ReadLine();
@@ -27,18 +24,27 @@ namespace CosmeticApp.Bootstrap
             var repoChoice = Console.ReadLine();
             string repositoryType = repoChoice == "2" ? "Dapper" : "EntityFramework";
 
-            if (choice == "2")
+            switch (choice)
             {
-                
-                RunWinForms(repositoryType);
-            }
-            else
-            {
-                
-                RunConsole(repositoryType);
+                case "1":
+                    RunConsole(repositoryType);
+                    break;
+                case "2":
+                    RunWinForms(repositoryType);
+                    break;
+                case "3":
+                    RunWPF(repositoryType);
+                    break;
+                default:
+                    Console.WriteLine("Неверный выбор. Запускаю WPF...");
+                    RunWPF(repositoryType);
+                    break;
             }
         }
 
+        /// <summary>
+        /// Запускает консольную версию приложения с указанным типом репозитория
+        /// </summary>
         static void RunConsole(string repositoryType)
         {
             var consoleView = new CosmeticApp.ConsoleUI.ConsoleView();
@@ -46,17 +52,24 @@ namespace CosmeticApp.Bootstrap
             consoleView.Run();
         }
 
-        [STAThread] 
+        /// <summary>
+        /// Запускает Windows Forms приложение как отдельный процесс с параметром типа репозитория
+        /// </summary>
         static void RunWinForms(string repositoryType)
         {
-            
-            var mainForm = new CosmeticApp.WinForms.MainForm();
+            System.Diagnostics.Process.Start("CosmeticApp.WinForms.exe", repositoryType);
+        }
 
-            
-            var presenter = ApplicationRunner.CreatePresenter(mainForm, repositoryType);
+        /// <summary>
+        /// Запускает WPF приложение, предварительно сохраняя тип репозитория в конфигурационный файл
+        /// </summary>
 
-            
-            Application.Run(mainForm);
+        static void RunWPF(string repositoryType)
+        {
+            System.IO.File.WriteAllText("repository.config", repositoryType);
+
+            var app = new CosmeticApp.WPF.App();
+            app.Run();
         }
     }
 }

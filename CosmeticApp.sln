@@ -19,6 +19,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CosmeticApp.DataAccessLayer
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Bootstrap", "Bootstrap\Bootstrap.csproj", "{C37E604E-8C9A-4D55-90B7-62F6F974DE37}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CosmeticApp.WPF", "CosmeticApp.WPF\CosmeticApp.WPF.csproj", "{879A7272-281A-435C-8B64-31086C19B909}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -57,6 +59,10 @@ Global
 		{C37E604E-8C9A-4D55-90B7-62F6F974DE37}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C37E604E-8C9A-4D55-90B7-62F6F974DE37}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C37E604E-8C9A-4D55-90B7-62F6F974DE37}.Release|Any CPU.Build.0 = Release|Any CPU
+		{879A7272-281A-435C-8B64-31086C19B909}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{879A7272-281A-435C-8B64-31086C19B909}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{879A7272-281A-435C-8B64-31086C19B909}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{879A7272-281A-435C-8B64-31086C19B909}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

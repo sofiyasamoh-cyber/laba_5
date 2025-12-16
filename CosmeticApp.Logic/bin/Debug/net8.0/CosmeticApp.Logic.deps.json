@@ -237,7 +237,7 @@
         },
         "runtime": {
           "Cosmetic.dll": {
-            "assemblyVersion": "1.0.0",
+            "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
         }
@@ -252,7 +252,7 @@
         },
         "runtime": {
           "CosmeticApp.DataAccessLayer.dll": {
-            "assemblyVersion": "1.0.0",
+            "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
         }

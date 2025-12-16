@@ -295,7 +295,6 @@ namespace CosmeticApp.WinForms
 
         private void labelHeader_Click(object sender, EventArgs e)
         {
-            // Пустой метод для дизайнера
         }
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)

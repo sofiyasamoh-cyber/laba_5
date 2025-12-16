@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using CosmeticApp.Logic;
 using CosmeticApp.Model;
@@ -12,6 +11,12 @@ namespace CosmeticApp.Presenter
         private readonly ICosmeticView _view;
         private readonly ICosmeticLogic _logic;
 
+        /// <summary>
+        /// Инициализирует новый экземпляр класса CosmeticPresenter.
+        /// </summary>
+        /// <param name="view">Реализация интерфейса ICosmeticView, представляющая пользовательский интерфейс.</param>
+        /// <param name="logic">Реализация интерфейса ICosmeticLogic, содержащая бизнес-логику приложения.</param>
+        /// <exception cref="ArgumentNullException">Выбрасывается, если view или logic равны null.</exception>
         public CosmeticPresenter(ICosmeticView view, ICosmeticLogic logic)
         {
             _view = view ?? throw new ArgumentNullException(nameof(view));
@@ -21,6 +26,10 @@ namespace CosmeticApp.Presenter
             InitializeData();
         }
 
+        /// <summary>
+        /// Подписывается на все события, предоставляемые View.
+        /// Позволяет презентеру реагировать на действия пользователя.
+        /// </summary>
         private void SubscribeToViewEvents()
         {
             _view.LoadRequested += OnLoadRequested;
@@ -32,12 +41,19 @@ namespace CosmeticApp.Presenter
             _view.FilterExpensiveRequested += OnFilterExpensiveRequested;
         }
 
+        /// <summary>
+        /// Выполняет начальную инициализацию данных.
+        /// Заполняет базу данных тестовыми данными, если она пуста, и обновляет список продуктов в View.
+        /// </summary>
         private void InitializeData()
         {
             SeedData();
             RefreshCosmeticsList();
         }
 
+        /// <summary>
+        /// Обеспечивает наличие начальных данных для демонстрации работы приложения.
+        /// </summary>
         private void SeedData()
         {
             if (!_logic.GetAllCosmetics().Any())
@@ -49,20 +65,26 @@ namespace CosmeticApp.Presenter
             }
         }
 
+        /// <summary>
+        /// Обновляет список косметических продуктов в View.
+        /// Получает все продукты из бизнес-логики и передает их во View для отображения.
+        /// </summary>
         private void RefreshCosmeticsList()
         {
             var cosmetics = _logic.GetAllCosmetics();
             _view.DisplayCosmetics(cosmetics);
         }
 
-        #region Обработчики событий
-
+        /// <summary>
+        /// Обрабатывает событие запроса загрузки данных.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void OnLoadRequested(object? sender, EventArgs e)
         {
             try
             {
                 RefreshCosmeticsList();
-                _view.DisplayMessage("Данные загружены");
             }
             catch (Exception ex)
             {
@@ -70,6 +92,11 @@ namespace CosmeticApp.Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает событие выбора косметического продукта по идентификатору.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="id">Идентификатор выбранного продукта.</param>
         private void OnCosmeticSelected(object? sender, int id)
         {
             try
@@ -90,6 +117,11 @@ namespace CosmeticApp.Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает событие запроса на создание нового косметического продукта.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="cosmetic">Объект Cosmetic для создания.</param>
         private void OnCosmeticCreateRequested(object? sender, Cosmetic cosmetic)
         {
             try
@@ -106,6 +138,11 @@ namespace CosmeticApp.Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает событие запроса на обновление существующего косметического продукта.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="cosmetic">Объект Cosmetic с обновленными данными.</param>
         private void OnCosmeticUpdateRequested(object? sender, Cosmetic cosmetic)
         {
             try
@@ -122,6 +159,11 @@ namespace CosmeticApp.Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает событие запроса на удаление косметического продукта.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="id">Идентификатор продукта для удаления.</param>
         private void OnCosmeticDeleteRequested(object? sender, int id)
         {
             try
@@ -137,6 +179,11 @@ namespace CosmeticApp.Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает событие запроса фильтрации продуктов по бренду.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="brand">Бренд для фильтрации.</param>
         private void OnFilterByBrandRequested(object? sender, Brand brand)
         {
             try
@@ -151,6 +198,11 @@ namespace CosmeticApp.Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает событие запроса фильтрации дорогих продуктов.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="priceThreshold">Пороговая стоимость для фильтрации.</param>
         private void OnFilterExpensiveRequested(object? sender, decimal priceThreshold)
         {
             try
@@ -165,8 +217,12 @@ namespace CosmeticApp.Presenter
             }
         }
 
-        #endregion
-
+        /// <summary>
+        /// Валидирует объект Cosmetic перед выполнением операций создания или обновления.
+        /// </summary>
+        /// <param name="cosmetic">Объект Cosmetic для валидации.</param>
+        /// <exception cref="ArgumentNullException">Выбрасывается, если cosmetic равен null.</exception>
+        /// <exception cref="ArgumentException">Выбрасывается при нарушении правил валидации.</exception>
         private void ValidateCosmetic(Cosmetic cosmetic)
         {
             if (cosmetic == null)

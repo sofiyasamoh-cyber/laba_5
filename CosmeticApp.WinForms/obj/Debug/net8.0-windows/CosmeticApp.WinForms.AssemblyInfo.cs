@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CosmeticApp.WinForms")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f284771b5c54d80c72f7e3dfa00e63729192fe72")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ba49165c159c8828b3568efb66fc20aa6aead148")]
 [assembly: System.Reflection.AssemblyProductAttribute("CosmeticApp.WinForms")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CosmeticApp.WinForms")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

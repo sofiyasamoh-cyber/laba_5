@@ -6,19 +6,52 @@ using CosmeticApp.Shared;
 
 namespace CosmeticApp.ConsoleUI
 {
+    /// <summary>
+    /// Консольное представление (View) для приложения управления косметикой.
+    /// Реализует интерфейс ICosmeticView для взаимодействия с презентером.
+    /// </summary>
     public class ConsoleView : ICosmeticView
     {
         private bool _isRunning = true;
 
-        // События интерфейса - ВЕРНЫЕ ИМЕНА!
+        /// <summary>
+        /// Событие, возникающее при запросе загрузки данных о косметике
+        /// </summary>
         public event EventHandler LoadRequested = null!;
+
+        /// <summary>
+        /// Событие, возникающее при выборе конкретного косметического продукта по ID
+        /// </summary>
         public event EventHandler<int> CosmeticSelected = null!;
+
+        /// <summary>
+        /// Событие, возникающее при запросе создания нового косметического продукта
+        /// </summary>
         public event EventHandler<Cosmetic> CosmeticCreateRequested = null!;
+
+        /// <summary>
+        /// Событие, возникающее при запросе обновления существующего косметического продукта
+        /// </summary>
         public event EventHandler<Cosmetic> CosmeticUpdateRequested = null!;
+
+        /// <summary>
+        /// Событие, возникающее при запросе удаления косметического продукта по ID
+        /// </summary>
         public event EventHandler<int> CosmeticDeleteRequested = null!;
+
+        /// <summary>
+        /// Событие, возникающее при запросе фильтрации продуктов по бренду
+        /// </summary>
         public event EventHandler<Brand> FilterByBrandRequested = null!;
+
+        /// <summary>
+        /// Событие, возникающее при запросе фильтрации дорогих продуктов по цене
+        /// </summary>
         public event EventHandler<decimal> FilterExpensiveRequested = null!;
 
+        /// <summary>
+        /// Запускает основной цикл работы консольного приложения
+        /// </summary>
         public void Run()
         {
             LoadRequested?.Invoke(this, EventArgs.Empty);
@@ -30,9 +63,15 @@ namespace CosmeticApp.ConsoleUI
             }
         }
 
+        /// <summary>
+        /// Отображает главное меню приложения
+        /// </summary>
         private void ShowMenu()
         {
             Console.Clear();
+            Console.WriteLine("--- ТЕКУЩИЙ АССОРТИМЕНТ ---");
+            LoadRequested?.Invoke(this, EventArgs.Empty);
+
             Console.WriteLine("=== КОСМЕТИЧЕСКИЙ МАГАЗИН ===");
             Console.WriteLine("1. Показать все продукты");
             Console.WriteLine("2. Добавить продукт");
@@ -45,6 +84,9 @@ namespace CosmeticApp.ConsoleUI
             Console.Write("Выберите опцию: ");
         }
 
+        /// <summary>
+        /// Обрабатывает выбор пользователя из главного меню
+        /// </summary>
         private void ProcessMenuChoice()
         {
             var choice = Console.ReadLine();
@@ -74,7 +116,7 @@ namespace CosmeticApp.ConsoleUI
                     break;
                 case "0":
                     _isRunning = false;
-                    Console.WriteLine("До свидания!");
+                    Console.WriteLine("До свидания! Хорошего дня!");
                     return;
                 default:
                     DisplayError("Неверный выбор");
@@ -85,8 +127,9 @@ namespace CosmeticApp.ConsoleUI
             Console.ReadKey();
         }
 
-        #region Методы для взаимодействия с пользователем
-
+        /// <summary>
+        /// Запрашивает данные для добавления нового косметического продукта
+        /// </summary>
         private void AddCosmetic()
         {
             Console.WriteLine("\n--- Добавление продукта ---");
@@ -94,6 +137,9 @@ namespace CosmeticApp.ConsoleUI
             CosmeticCreateRequested?.Invoke(this, cosmetic);
         }
 
+        /// <summary>
+        /// Запрашивает ID для поиска конкретного косметического продукта
+        /// </summary>
         private void FindCosmetic()
         {
             Console.Write("\nВведите ID продукта: ");
@@ -107,6 +153,9 @@ namespace CosmeticApp.ConsoleUI
             }
         }
 
+        /// <summary>
+        /// Запрашивает ID и новые данные для обновления существующего продукта
+        /// </summary>
         private void UpdateCosmetic()
         {
             Console.Write("\nВведите ID продукта для обновления: ");
@@ -126,6 +175,9 @@ namespace CosmeticApp.ConsoleUI
             }
         }
 
+        /// <summary>
+        /// Запрашивает ID для удаления косметического продукта
+        /// </summary>
         private void DeleteCosmetic()
         {
             Console.Write("\nВведите ID продукта для удаления: ");
@@ -139,6 +191,9 @@ namespace CosmeticApp.ConsoleUI
             }
         }
 
+        /// <summary>
+        /// Запрашивает бренд для фильтрации продуктов
+        /// </summary>
         private void FilterByBrand()
         {
             Console.WriteLine("\nВыберите бренд:");
@@ -160,6 +215,10 @@ namespace CosmeticApp.ConsoleUI
             }
         }
 
+        /// <summary>
+        /// Считывает данные о косметическом продукте с консоли
+        /// </summary>
+        /// <returns>Созданный объект Cosmetic</returns>
         private Cosmetic ReadCosmeticFromConsole()
         {
             Console.Write("Название: ");
@@ -192,46 +251,59 @@ namespace CosmeticApp.ConsoleUI
             return new Cosmetic(name, brand, category, price, expiry);
         }
 
-        #endregion
-
-        #region Реализация ICosmeticView
-
+        /// <summary>
+        /// Отображает список косметических продуктов
+        /// </summary>
+        /// <param name="cosmetics">Коллекция косметических продуктов для отображения</param>
         public void DisplayCosmetics(IEnumerable<Cosmetic> cosmetics)
         {
-            Console.WriteLine("\n=== СПИСОК ПРОДУКТОВ ===");
-
             if (!cosmetics.Any())
             {
-                Console.WriteLine("Нет продуктов");
+                Console.WriteLine("Нет продуктов в ассортименте");
                 return;
             }
 
             foreach (var cosmetic in cosmetics)
             {
-                Console.WriteLine(cosmetic);
+                Console.WriteLine($"  • {cosmetic}");
             }
+
+            Console.WriteLine($"\nВсего: {cosmetics.Count()} продукт(ов)");
+            Console.WriteLine(new string('─', 50));
         }
 
+        /// <summary>
+        /// Заполняет форму данными о конкретном косметическом продукте
+        /// </summary>
+        /// <param name="cosmetic">Косметический продукт для отображения</param>
         public void PopulateForm(Cosmetic cosmetic)
         {
             Console.WriteLine($"\nНайден продукт: {cosmetic}");
         }
 
+        /// <summary>
+        /// Отображает информационное сообщение
+        /// </summary>
+        /// <param name="message">Текст сообщения</param>
         public void DisplayMessage(string message)
         {
             Console.WriteLine($"\n✓ {message}");
         }
 
+        /// <summary>
+        /// Отображает сообщение об ошибке
+        /// </summary>
+        /// <param name="error">Текст ошибки</param>
         public void DisplayError(string error)
         {
             Console.WriteLine($"\n✗ {error}");
         }
 
+        /// <summary>
+        /// Очищает форму ввода (в консольной версии не используется)
+        /// </summary>
         public void ClearForm()
-        {
-            // Для консоли не требуется очистка формы
+        {// для консоли не нужна очистка формы
         }
-
-        #endregion
     }
 }
